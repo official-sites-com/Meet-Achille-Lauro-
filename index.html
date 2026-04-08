@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achille Lauro - Meet and Greet Privato</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .limited-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .experience-section {
+            background: rgba(255,255,255,0.03);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .experience-section h2 {
+            color: #ffd700;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+        }
+
+        .experience-list {
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+            list-style: none;
+        }
+
+        .experience-list li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .experience-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #1a1a2e;
+            padding: 20px 60px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255,215,0,0.5);
+        }
+
+        .privacy-note {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            font-style: italic;
+            color: #aaa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .features { grid-template-columns: 1fr; }
+            .experience-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="limited-badge">⚡ DISPONIBILITÀ LIMITATA ⚡</div>
+            <h1>Achille Lauro</h1>
+            <p class="subtitle">Esclusivo Meet and Greet Privato</p>
+            <p style="font-size: 1.1em; color: #ddd; max-width: 600px; margin: 0 auto;">
+                Un'opportunità unica e intima per connetterti personalmente con Achille Lauro in un ambiente privato e confortevole, progettato esclusivamente per i veri fan.
+            </p>
+        </header>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Intimo e Privato</h3>
+                <p>Niente folle, niente fretta. Goditi una conversazione rilassata e one-on-one con Achille in una location privata e sicura, progettata per una connessione significativa.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📸</div>
+                <h3>Fotografia Professionale</h3>
+                <p>Cattura il momento con foto professionali. Porta a casa ricordi che dureranno per sempre con immagini di alta qualità dalla tua sessione privata.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Memorabilia Esclusiva</h3>
+                <p>Ricevi oggetti firmati personalmente e merchandise esclusivo disponibile solo per i partecipanti al meet and greet. Un vero tesoro da collezionista.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>Tempo Esteso</h3>
+                <p>A differenza dei meet and greet standard, le nostre sessioni private offrono tempo esteso e di qualità per connetterti davvero, condividere storie e creare un'esperienza memorabile.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Discreto e Sicuro</h3>
+                <p>La tua privacy è fondamentale. Tutte le sessioni sono condotte con la massima discrezione e protocolli di sicurezza per garantire un ambiente sicuro e confortevole.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Esperienza Personalizzata</h3>
+                <p>Ogni sessione è personalizzata per creare un'interazione unica. Condividi la tua storia, fai domande e connettiti con Achille a livello personale.</p>
+            </div>
+        </div>
+
+        <div class="experience-section">
+            <h2>Cosa Aspettarsi</h2>
+            <ul class="experience-list">
+                <li>Calorosa accoglienza personale e sessione di introduzione</li>
+                <li>Conversazione privata in un ambiente confortevole e lussuoso</li>
+                <li>Opportunità di foto professionali con pose personalizzate</li>
+                <li>Sessione autografi per oggetti personali (fino a 3 oggetti)</li>
+                <li>Borsa regalo esclusiva con merchandise edizione limitata</li>
+                <li>Interazione diretta senza pressione temporale o distrazioni</li>
+                <li>Rinfreschi gratuiti in un setting lounge VIP</li>
+                <li>Opzione registrazione video messaggio personalizzato</li>
+            </ul>
+        </div>
+
+        <div class="cta-section">
+            <h2 style="color: #ffd700; margin-bottom: 20px;">Pronto per la Tua Esperienza Esclusiva?</h2>
+            <p style="font-size: 1.2em; color: #ccc; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                I posti sono estremamente limitati. Assicura subito il tuo meet and greet privato con Achille Lauro.
+            </p>
+            <a href="registration.html" class="cta-button">Inizia la Registrazione →</a>
+            
+            <div class="privacy-note">
+                🔒 Tutte le registrazioni sono gestite con stretta riservatezza. Procedendo, accetti di mantenere la privacy di questo evento esclusivo.
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Achille Lauro Management Ufficiale. Tutti i diritti riservati.</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Esperienza Meet and Greet Privato</p>
+        </footer>
+    </div>
+</body>
+</html>

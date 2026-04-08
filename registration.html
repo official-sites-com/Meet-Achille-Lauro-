@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrazione - Meet and Greet Achille Lauro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #ffd700;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .promo-section {
+            background: rgba(255,215,0,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px dashed #ffd700;
+            margin-bottom: 30px;
+        }
+
+        .promo-input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .promo-input-group input {
+            flex: 1;
+        }
+
+        .redeem-btn {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .redeem-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+
+        .promo-status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .promo-status.correct {
+            display: block;
+            background: rgba(0,255,0,0.2);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+        }
+
+        .promo-status.incorrect {
+            display: block;
+            background: rgba(255,0,0,0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        .category-section {
+            margin-bottom: 30px;
+        }
+
+        .category-options {
+            display: grid;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .category-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            border-color: #ffd700;
+            transform: translateX(5px);
+        }
+
+        .category-card.selected {
+            border-color: #ffd700;
+            background: rgba(255,215,0,0.1);
+        }
+
+        .category-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .category-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+
+        .category-price {
+            font-size: 1.5em;
+            color: #fff;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #ff6b6b;
+            font-size: 0.9em;
+            margin-right: 10px;
+            display: none;
+        }
+
+        .discount-badge {
+            display: none;
+            background: #00ff00;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .discount-active .original-price {
+            display: inline;
+        }
+
+        .discount-active .discount-badge {
+            display: inline-block;
+        }
+
+        .discount-active .current-price {
+            color: #00ff00;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .payment-option {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #ffd700;
+        }
+
+        .payment-option.selected {
+            border-color: #ffd700;
+            background: rgba(255,215,0,0.1);
+        }
+
+        .payment-option input[type="radio"] {
+            display: none;
+        }
+
+        .payment-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .terms-section {
+            background: rgba(255,255,255,0.03);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-top: 3px;
+            accent-color: #ffd700;
+        }
+
+        .checkbox-text {
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .checkbox-text strong {
+            color: #ffd700;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #1a1a2e;
+            border: none;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,215,0,0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #666;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 25px; }
+            h1 { font-size: 2em; }
+            .promo-input-group { flex-direction: column; }
+            .payment-options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Torna all'Introduzione</a>
+        
+        <h1>Completa la Tua Registrazione</h1>
+        <p class="subtitle">Assicura il tuo esclusivo meet and greet con Achille Lauro</p>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="firstName">Nome *</label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Cognome *</label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="meetDate">Data del Meet and Greet *</label>
+                <input type="date" id="meetDate" name="meetDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nationality">Nazionalità *</label>
+                <select id="nationality" name="nationality" required>
+                    <option value="">Seleziona la tua nazionalità</option>
+                    <option value="afghan">Afghana</option>
+                    <option value="albanian">Albanese</option>
+                    <option value="algerian">Algerina</option>
+                    <option value="american">Americana</option>
+                    <option value="andorran">Andorrana</option>
+                    <option value="angolan">Angolana</option>
+                    <option value="antiguans">Antiguana</option>
+                    <option value="argentinean">Argentina</option>
+                    <option value="armenian">Armena</option>
+                    <option value="australian">Australiana</option>
+                    <option value="austrian">Austriaca</option>
+                    <option value="azerbaijani">Azerbaigiana</option>
+                    <option value="bahamian">Bahamense</option>
+                    <option value="bahraini">Bahrainita</option>
+                    <option value="bangladeshi">Bangladese</option>
+                    <option value="barbadian">Barbadiana</option>
+                    <option value="barbudans">Barbudana</option>
+                    <option value="batswana">Batswana</option>
+                    <option value="belarusian">Bielorussa</option>
+                    <option value="belgian">Belga</option>
+                    <option value="belizean">Beliziana</option>
+                    <option value="beninese">Beninese</option>
+                    <option value="bhutanese">Bhutanese</option>
+                    <option value="bolivian">Boliviana</option>
+                    <option value="bosnian">Bosniaca</option>
+                    <option value="brazilian">Brasiliana</option>
+                    <option value="british">Britannica</option>
+                    <option value="bruneian">Bruneiana</option>
+                    <option value="bulgarian">Bulgara</option>
+                    <option value="burkinabe">Burkinabé</option>
+                    <option value="burmese">Birmana</option>
+                    <option value="burundian">Burundese</option>
+                    <option value="cambodian">Cambogiana</option>
+                    <option value="cameroonian">Camerunense</option>
+                    <option value="canadian">Canadese</option>
+                    <option value="cape verdean">Capoverdiana</option>
+                    <option value="central african">Centrafricana</option>
+                    <option value="chadian">Ciadiana</option>
+                    <option value="chilean">Cilena</option>
+                    <option value="chinese">Cinese</option>
+                    <option value="colombian">Colombiana</option>
+                    <option value="comoran">Comoriana</option>
+                    <option value="congolese">Congolese</option>
+                    <option value="costa rican">Costaricana</option>
+                    <option value="croatian">Croata</option>
+                    <option value="cuban">Cubana</option>
+                    <option value="cypriot">Cipriota</option>
+                    <option value="czech">Ceca</option>
+                    <option value="danish">Danese</option>
+                    <option value="djibouti">Gibutiana</option>
+                    <option value="dominican">Dominicana</option>
+                    <option value="dutch">Olandese</option>
+                    <option value="east timorese">Timorese</option>
+                    <option value="ecuadorean">Ecuadoregna</option>
+                    <option value="egyptian">Egiziana</option>
+                    <option value="emirian">Emiratina</option>
+                    <option value="equatorial guinean">Equatoguineana</option>
+                    <option value="eritrean">Eritrea</option>
+                    <option value="estonian">Estone</option>
+                    <option value="ethiopian">Etiope</option>
+                    <option value="fijian">Fijiana</option>
+                    <option value="filipino">Filippina</option>
+                    <option value="finnish">Finlandese</option>
+                    <option value="french">Francese</option>
+                    <option value="gabonese">Gabonese</option>
+                    <option value="gambian">Gambiana</option>
+                    <option value="georgian">Georgiana</option>
+                    <option value="german">Tedesca</option>
+                    <option value="ghanaian">Ghanese</option>
+                    <option value="greek">Greca</option>
+                    <option value="grenadian">Grenadina</option>
+                    <option value="guatemalan">Guatemalteca</option>
+                    <option value="guinea-bissauan">Guineense</option>
+                    <option value="guinean">Guineana</option>
+                    <option value="guyanese">Guyanese</option>
+                    <option value="haitian">Haitiana</option>
+                    <option value="herzegovinian">Erzegovese</option>
+                    <option value="honduran">Honduregna</option>
+                    <option value="hungarian">Ungherese</option>
+                    <option value="icelander">Islandese</option>
+                    <option value="indian">Indiana</option>
+                    <option value="indonesian">Indonesiana</option>
+                    <option value="iranian">Iraniana</option>
+                    <option value="iraqi">Iraqena</option>
+                    <option value="irish">Irlandese</option>
+                    <option value="israeli">Israeliana</option>
+                    <option value="italian">Italiana</option>
+                    <option value="ivorian">Ivoiriana</option>
+                    <option value="jamaican">Giamaicana</option>
+                    <option value="japanese">Giapponese</option>
+                    <option value="jordanian">Giordana</option>
+                    <option value="kazakhstani">Kazaka</option>
+                    <option value="kenyan">Keniana</option>
+                    <option value="kittian and nevisian">Di Saint Kitts e Nevis</option>
+                    <option value="kuwaiti">Kuwaitiana</option>
+                    <option value="kyrgyz">Kirghisa</option>
+                    <option value="laotian">Laotiana</option>
+                    <option value="latvian">Lettone</option>
+                    <option value="lebanese">Libanese</option>
+                    <option value="liberian">Liberiana</option>
+                    <option value="libyan">Libica</option>
+                    <option value="liechtensteiner">Liechtensteiniana</option>
+                    <option value="lithuanian">Lituana</option>
+                    <option value="luxembourger">Lussemburghese</option>
+                    <option value="macedonian">Macedone</option>
+                    <option value="malagasy">Malgascia</option>
+                    <option value="malawian">Malawiana</option>
+                    <option value="malaysian">Malese</option>
+                    <option value="maldivan">Maldiviana</option>
+                    <option value="malian">Maliana</option>
+                    <option value="maltese">Maltese</option>
+                    <option value="marshallese">Marshallese</option>
+                    <option value="mauritanian">Mauritana</option>
+                    <option value="mauritian">Mauriziana</option>
+                    <option value="mexican">Messicana</option>
+                    <option value="micronesian">Micronesiana</option>
+                    <option value="moldovan">Moldava</option>
+                    <option value="monacan">Monegasca</option>
+                    <option value="mongolian">Mongola</option>
+                    <option value="moroccan">Marocchina</option>
+                    <option value="mosotho">Lesothiana</option>
+                    <option value="motswana">Botswana</option>
+                    <option value="mozambican">Mozambicana</option>
+                    <option value="namibian">Namibiana</option>
+                    <option value="nauruan">Nauruana</option>
+                    <option value="nepalese">Nepalese</option>
+                    <option value="new zealander">Neozelandese</option>
+                    <option value="ni-vanuatu">Vanuatuana</option>
+                    <option value="nicaraguan">Nicaraguense</option>
+                    <option value="nigerian">Nigeriana</option>
+                    <option value="nigerien">Nigerrina</option>
+                    <option value="north korean">Nordcoreana</option>
+                    <option value="northern irish">Nordirlandese</option>
+                    <option value="norwegian">Norvegese</option>
+                    <option value="omani">Omanita</option>
+                    <option value="pakistani">Pakistana</option>
+                    <option value="palauan">Palauana</option>
+                    <option value="panamanian">Panamense</option>
+                    <option value="papua new guinean">Papuana</option>
+                    <option value="paraguayan">Paraguayana</option>
+                    <option value="peruvian">Peruviana</option>
+                    <option value="polish">Polacca</option>
+                    <option value="portuguese">Portoghese</option>
+                    <option value="qatari">Qatarina</option>
+                    <option value="romanian">Rumena</option>
+                    <option value="russian">Russa</option>
+                    <option value="rwandan">Ruandese</option>
+                    <option value="saint lucian">Di Saint Lucia</option>
+                    <option value="salvadoran">Salvadoregna</option>
+                    <option value="samoan">Samoana</option>
+                    <option value="san marinese">Sammarinese</option>
+                    <option value="sao tomean">Santomense</option>
+                    <option value="saudi">Saudita</option>
+                    <option value="scottish">Scozzese</option>
+                    <option value="senegalese">Senegalese</option>
+                    <option value="serbian">Serba</option>
+                    <option value="seychellois">Seychellese</option>
+                    <option value="sierra leonean">Sierraleonese</option>
+                    <option value="singaporean">Singaporiana</option>
+                    <option value="slovakian">Slovacca</option>
+                    <option value="slovenian">Slovena</option>
+                    <option value="solomon islander">Salomonese</option>
+                    <option value="somali">Somala</option>
+                    <option value="south african">Sudafricana</option>
+                    <option value="south korean">Sudcoreana</option>
+                    <option value="spanish">Spagnola</option>
+                    <option value="sri lankan">Sri Lankana</option>
+                    <option value="sudanese">Sudanese</option>
+                    <option value="surinamer">Suriname</option>
+                    <option value="swazi">Swazilandese</option>
+                    <option value="swedish">Svedese</option>
+                    <option value="swiss">Svizzera</option>
+                    <option value="syrian">Siriana</option>
+                    <option value="taiwanese">Taiwanese</option>
+                    <option value="tajik">Tagika</option>
+                    <option value="tanzanian">Tanzaniana</option>
+                    <option value="thai">Thailandese</option>
+                    <option value="togolese">Togolese</option>
+                    <option value="tongan">Tongana</option>
+                    <option value="trinidadian or tobagonian">Trinidad e Tobago</option>
+                    <option value="tunisian">Tunisina</option>
+                    <option value="turkish">Turca</option>
+                    <option value="tuvaluan">Tuvaluana</option>
+                    <option value="ugandan">Ugandese</option>
+                    <option value="ukrainian">Ucraina</option>
+                    <option value="uruguayan">Uruguayana</option>
+                    <option value="uzbekistani">Uzbeca</option>
+                    <option value="venezuelan">Venezuelana</option>
+                    <option value="vietnamese">Vietnamita</option>
+                    <option value="welsh">Gallese</option>
+                    <option value="yemenite">Yemenita</option>
+                    <option value="zambian">Zambiana</option>
+                    <option value="zimbabwean">Zimbabwana</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Indirizzo del Meet and Greet *</label>
+                <input type="text" id="address" name="address" placeholder="Inserisci la location preferita/indirizzo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Motivo del Meet and Greet *</label>
+                <textarea id="reason" name="reason" placeholder="Dicci perché vorresti incontrare Achille Lauro..." required></textarea>
+            </div>
+
+            <div class="promo-section">
+                <label style="margin-bottom: 10px; display: block;">Hai un Codice Promo?</label>
+                <div class="promo-input-group">
+                    <input type="text" id="promoCode" placeholder="Inserisci il codice (es. LAURO254628)">
+                    <button type="button" class="redeem-btn" onclick="redeemCode()">Riscatta Codice</button>
+                </div>
+                <div id="promoStatus" class="promo-status"></div>
+            </div>
+
+            <div class="category-section">
+                <label>Seleziona il Tuo Pacchetto *</label>
+                <div class="category-options" id="categoryOptions">
+                    <label class="category-card" onclick="selectCategory('basic', 3000)">
+                        <input type="radio" name="category" value="basic" required>
+                        <div class="category-name">Pacchetto Base</div>
+                        <div class="category-price">
+                            <span class="original-price" id="basicOriginal">€3.000</span>
+                            <span class="current-price" id="basicPrice">€3.000</span>
+                        </div>
+                        <div class="discount-badge" id="basicDiscount">80% DI SCONTO - Prezzo Speciale!</div>
+                    </label>
+
+                    <label class="category-card" onclick="selectCategory('premium', 4500)">
+                        <input type="radio" name="category" value="premium" required>
+                        <div class="category-name">Pacchetto Premium</div>
+                        <div class="category-price">
+                            <span class="original-price" id="premiumOriginal">€4.500</span>
+                            <span class="current-price" id="premiumPrice">€4.500</span>
+                        </div>
+                        <div class="discount-badge" id="premiumDiscount">80% DI SCONTO - Prezzo Speciale!</div>
+                    </label>
+
+                    <label class="category-card" onclick="selectCategory('exclusive', 6000)">
+                        <input type="radio" name="category" value="exclusive" required>
+                        <div class="category-name">Pacchetto Esclusivo</div>
+                        <div class="category-price">
+                            <span class="original-price" id="exclusiveOriginal">€6.000</span>
+                            <span class="current-price" id="exclusivePrice">€6.000</span>
+                        </div>
+                        <div class="discount-badge" id="exclusiveDiscount">80% DI SCONTO - Prezzo Speciale!</div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Metodo di Pagamento *</label>
+                <div class="payment-options">
+                    <label class="payment-option" onclick="selectPayment(this, 'Bitcoin')">
+                        <input type="radio" name="payment" value="Bitcoin" required>
+                        <div class="payment-icon">₿</div>
+                        <div>Bitcoin</div>
+                    </label>
+                    <label class="payment-option" onclick="selectPayment(this, 'Carta Regalo')">
+                        <input type="radio" name="payment" value="Carta Regalo" required>
+                        <div class="payment-icon">🎁</div>
+                        <div>Carta Regalo</div>
+                    </label>
+                    <label class="payment-option" onclick="selectPayment(this, 'PayPal')">
+                        <input type="radio" name="payment" value="PayPal" required>
+                        <div class="payment-icon">🅿️</div>
+                        <div>PayPal</div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="terms-section">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="termsCheck" onchange="toggleSubmit()">
+                    <span class="checkbox-text">
+                        <strong>Prometto di mantenere il segreto e accetto i termini e condizioni del management.</strong><br>
+                        Capisco che questo è un evento privato e accetto di mantenere la riservatezza riguardo a tutti i dettagli, location e interazioni. Accetto di seguire tutte le linee guida del management e rispettare la privacy di Achille Lauro e dell'evento.
+                    </span>
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>Completa Registrazione</button>
+            <div class="error-message" id="errorMessage">Per favore compila tutti i campi obbligatori e accetta i termini.</div>
+        </form>
+    </div>
+
+    <script>
+        let discountApplied = false;
+        const VALID_CODE = "LAURO254628";
+        let selectedCategory = '';
+        let selectedPrice = 0;
+
+        function formatPrice(price) {
+            return '€' + price.toLocaleString('it-IT');
+        }
+
+        function redeemCode() {
+            const input = document.getElementById('promoCode');
+            const status = document.getElementById('promoStatus');
+            const code = input.value.trim();
+
+            if (code === VALID_CODE) {
+                status.textContent = "✓ Codice verificato! Sconto del 80% applicato a tutti i pacchetti.";
+                status.className = "promo-status correct";
+                applyDiscount();
+                discountApplied = true;
+            } else {
+                status.textContent = "✗ Codice errato. Per favore controlla e riprova.";
+                status.className = "promo-status incorrect";
+                removeDiscount();
+                discountApplied = false;
+            }
+        }
+
+        function applyDiscount() {
+            document.getElementById('basicOriginal').textContent = '€3.000';
+            document.getElementById('basicPrice').textContent = '€600';
+            document.getElementById('premiumOriginal').textContent = '€4.500';
+            document.getElementById('premiumPrice').textContent = '€900';
+            document.getElementById('exclusiveOriginal').textContent = '€6.000';
+            document.getElementById('exclusivePrice').textContent = '€1.200';
+
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.add('discount-active');
+            });
+        }
+
+        function removeDiscount() {
+            document.getElementById('basicPrice').textContent = '€3.000';
+            document.getElementById('premiumPrice').textContent = '€4.500';
+            document.getElementById('exclusivePrice').textContent = '€6.000';
+
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('discount-active');
+            });
+        }
+
+        function selectCategory(category, price) {
+            selectedCategory = category;
+            selectedPrice = discountApplied ? price * 0.2 : price;
+            
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+
+        function selectPayment(element, method) {
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        function toggleSubmit() {
+            const termsChecked = document.getElementById('termsCheck').checked;
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = !termsChecked;
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const date = document.getElementById('meetDate').value;
+            const nationality = document.getElementById('nationality').value;
+            const address = document.getElementById('address').value;
+            const reason = document.getElementById('reason').value;
+            const category = document.querySelector('input[name="category"]:checked');
+            const payment = document.querySelector('input[name="payment"]:checked');
+
+            if (!firstName || !lastName || !date || !nationality || !address || !reason || !category || !payment) {
+                document.getElementById('errorMessage').style.display = 'block';
+                return;
+            }
+
+            let finalPrice;
+            switch(category.value) {
+                case 'basic': finalPrice = discountApplied ? 600 : 3000; break;
+                case 'premium': finalPrice = discountApplied ? 900 : 4500; break;
+                case 'exclusive': finalPrice = discountApplied ? 1200 : 6000; break;
+            }
+
+            const message = `🌟 NUOVA REGISTRAZIONE - Meet and Greet Achille Lauro 🌟
+
+👤 Nome: ${firstName} ${lastName}
+📅 Data: ${date}
+🌍 Nazionalità: ${nationality}
+📍 Indirizzo: ${address}
+💭 Motivo: ${reason}
+🎫 Pacchetto: ${category.value.toUpperCase()} - €${finalPrice.toLocaleString('it-IT')}
+💳 Pagamento: ${payment.value}
+🏷️ Codice Promo: ${discountApplied ? 'LAURO254628 (SCONTO 80% APPLICATO)' : 'Nessuno'}
+
+✅ Termini Accettati: Sì`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const telegramUrl = `https://t.me/Official_Management_2_4_7?text=${encodedMessage}`;
+            
+            window.open(telegramUrl, '_blank');
+        });
+
+        document.getElementById('meetDate').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
